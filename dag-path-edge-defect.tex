@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\indeg}{indeg}
+\setlength{\emergencystretch}{12pt}
+\title{The Excess Edge Cost of Prescribed Path Counts\\in Directed Acyclic Graphs}
+\author{Research note archived under\\\texttt{22ablewasiereisawelba22-create}}
+\date{Version 1 \enspace\textbullet\enspace 4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a positive integer \(K\), let \(e(K)\) be the smallest edge count of a
+simple directed acyclic graph with exactly \(K\) paths between two specified
+vertices. Let \(b(K)\) be the corresponding minimum with at least \(K\) paths.
+We show that \(e(K)-b(K)=O(\log K/\log\log K)\) for all sufficiently large
+\(K\), with a matching lower bound on a set of natural density one. The upper
+bound is constructive. For the lower bound, a potential on the five largest
+path counts controls nonbinary indegrees, and a second inequality controls
+nonmaximal binary sums. As a consequence, if \(K_d\) is the first target
+requiring \(d\) or more extra edges, then
+\(\log K_d=\Theta(d\log d)\). This gives the growth scale of the sequence in a
+1985 conjecture of Zikan and Schmeichel.
+\end{abstract}
+
+\section{The edge cost and the capacity bound}
+
+All graphs are finite, simple, and directed acyclic. Path counts refer to
+paths from a specified vertex \(s\) to a different vertex \(t\). We count
+edges and allow any number of vertices. Let \(N(m)\) be the largest possible
+path count with at most \(m\) edges. Write
+\[
+  b(K)=\min\{m:N(m)\ge K\},\qquad \delta(K)=e(K)-b(K).
+\]
+We use \(F_0=0\), \(F_1=1\) for the Fibonacci numbers and put
+\(\phi=(1+\sqrt5)/2\). Logarithms without a base are natural.
+
+Zikan and Schmeichel \cite{ZS} determined \(N(m)\) in this model.
+In the present indexing their formulas read
+\(N(2r-3)=F_r\) and \(N(2r)=2F_r\) for \(r\ge2\), with \(N(2)=1\).
+They also asked for the minimum edge count for an exact target and
+conjectured a recurrence for the first target at each extra cost.
+Pippenger \cite{Pippenger} studied the related problem with a matrix of
+prescribed input-to-output path counts. Below, the capacity formula serves as
+historical context and gives a small explicit example. The asymptotic proof
+uses only elementary estimates for \(b(K)\), which we derive.
+
+\begin{theorem}\label{thm:growth}
+There are absolute constants \(c,C>0\) such that
+\(\delta(K)\le C\log K/\log\log K\) for every sufficiently large integer
+\(K\), and the set of integers \(K\ge3\) satisfying
+\(\delta(K)\ge c\log K/\log\log K\) has natural density one. Consequently,
+\[
+  \max_{1\le K\le X}\delta(K)
+     =\Theta\left(\frac{\log X}{\log\log X}\right).
+\]
+\end{theorem}
+
+\section{A constructive upper bound}\label{sec:upper}
+
+Fix \(r\ge4\) and use the positional base \(B=F_r\). First build one
+vertex \(v_d\) of path count \(d\) for each \(1\le d<B\).
+Set \(v_1=s\), with count one for the empty path to \(s\). Create an
+auxiliary vertex \(u\) with one incoming edge from \(s\).
+For \(2\le d<B\), create \(v_d\) with incoming edges from \(u\) and
+\(v_{d-1}\). This uses \(2B-3\) edges. The two predecessors are distinct
+even when \(d=2\).
+
+Start at the vertex for the leading base-\(B\) digit of \(K\).
+If the current vertex \(x\) has count \(X\), use \(y_1=x\), create \(y_2\)
+with predecessor \(y_1\), and for \(3\le j\le r\) create \(y_j\) with
+predecessors \(y_{j-1},y_{j-2}\). Before adding the digit, this gives \(y_j\)
+count \(F_jX\) using \(2r-3\) edges. For a new nonzero digit \(d\), add the
+edge \(v_d\to y_r\), obtaining \(BX+d\) as the count at \(y_r\).
+The two existing predecessors of \(y_r\) are new vertices in this block
+because \(r\ge4\), so the digit edge does not duplicate an edge.
+All edges go forward in construction order.
+
+If \(K\ge2\) has \(q\) base-\(B\) digits, the final vertex is distinct
+from \(s\) and the construction gives
+\[
+  e(K)\le 2B-3+(q-1)(2r-2).
+  \tag{1}\label{eq:window}
+\]
+Unused vertices and edges may be removed. For \(K=1\) a single edge suffices.
+Choose \(B\) as the largest Fibonacci number at most
+\(\log K/(\log\log K)^2\) for sufficiently large \(K\). Consecutive positive
+Fibonacci numbers have bounded ratio, so
+\(B=\Theta(\log K/(\log\log K)^2)\) and
+\(\log B\sim\log\log K\). Binet's formula gives
+\(2r-2=2\log_\phi B+O(1)\), and \(q-1\le \log K/\log B\).
+Inserting these into \eqref{eq:window} yields
+\[
+ e(K)\le 2\log_\phi K+
+          O\left(\frac{\log K}{\log\log K}\right).
+ \tag{2}\label{eq:upper}
+\]
+This construction requires only the base expansion and a number of edges
+linear in the bit length of \(K\).
+
+\section{An indegree stability inequality}\label{sec:arity}
+
+Delete everything outside the union of the \(s\)-to-\(t\) paths.
+Each remaining vertex has positive count, and each edge leads to a vertex
+of at least the count of its tail. Order the vertices by nondecreasing
+count, breaking ties topologically. Every vertex is reachable from \(s\)
+and can reach \(t\), so the order starts at \(s\) and ends at \(t\).
+Write the counts as \(a_0=1\le a_1\le\cdots\le a_n=K\). Each step \(i>0\)
+sums \(d_i=\indeg(i)\) distinct earlier vertices. Distinct vertices may have
+the same count. The remaining edge count is \(m=\sum_i d_i\). Conversely,
+any such list of predecessor sets defines a simple directed acyclic graph.
+
+\begin{lemma}\label{lem:arity}
+Put \(B_*=\sum_i|d_i-2|\) and \(\tau=1001/1000\). Then
+\[
+       K\le \phi^{m/2}\tau^{-B_*}.
+       \tag{3}\label{eq:arity}
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the sequence of indegrees. In a greedy process, at each step sum
+the largest \(d_i\) available counts. At every stage its entire sorted list
+dominates the corresponding list in the original process coordinatewise.
+Indeed, the largest \(d_i\) entries have a sum at least as large as the
+original predecessor sum, and insertion preserves domination between sorted
+lists. The last greedy count is therefore at least \(K\), with the same
+\(m\) and \(B_*\).
+
+Let \(z=\sqrt{\phi}\), so \(z^4=z^2+1\), and let
+\(x=(x_1,\ldots,x_5)\) be the largest five counts in descending order,
+padded with zeros. Define \(H\) as the maximum of the five linear forms
+below.
+\[
+\begin{array}{rl}
+A&=\tfrac{101}{100}(z^3,0,0,0,0),\\
+B&=(z^2,1,0,0,0),\\
+C&=\tfrac{102}{100}(1,1,1,0,0),\\
+D&=\tfrac{101}{100}(z,z^{-1},z^{-1},0,0),\\
+E&=\tfrac{102}{100}(z^{-1},z^{-1},z^{-1},z^{-1},0).
+\end{array}
+\]
+The function \(H\) is positively homogeneous and coordinatewise
+nondecreasing. For \(1\le d\le5\), the new state is
+\(T_d x=(x_1+\cdots+x_d,x_1,x_2,x_3,x_4)\).
+For \(d\ge6\) it is bounded coordinatewise by
+\(\overline T_d x=(S_d,x_1,x_2,x_3,x_4)\), where
+\[
+     S_d=x_1+x_2+x_3+x_4+(d-4)x_5.
+\]
+Let \(q_*=101/102\). The inequalities on the ordered cone are
+\[
+ \begin{split}
+ H(T_2x)&\le z^2H(x),\\
+ H(T_dx)&\le q_*z^dH(x)\qquad(d=1,3,4,5),\\
+ H(\overline T_6x)&\le q_*z^6H(x).
+ \end{split}
+ \tag{4}\label{eq:finite-gauge}
+\]
+Since \(S_d\ge dx_5\), one has \(S_{d+1}\le (d+1)S_d/d\) and hence
+\(\overline T_{d+1}x\le (d+1)\overline T_dx/d\) coordinatewise.
+Dividing by \(z^{d+1}\) and using homogeneity shows that the normalized
+bound contracts by at most \(7/(6z)\) per additional input for \(d\ge6\).
+Using \(q_*\tau^4<1\) and \(7\tau/(6z)<1\), the combined bound for each
+greedy step of arity \(d\) is \(H(x_{\mathrm{new}})\le
+z^d\tau^{-|d-2|}H(x)\). At \(x=(1,0,0,0,0)\) the maximum is the first
+coefficient of \(A\). At the last state \(H(x)\) is at least that
+coefficient times \(K\). Multiplying the step bounds proves the claim.
+
+\medskip
+\noindent\textit{Exact verification of \eqref{eq:finite-gauge}.}
+For a row \(U\), let \(R\) be the row in the following table and
+let \(U_d\) denote \(U\) composed with the step map (\(\overline T_6\)
+for \(d=6\), \(T_d\) otherwise), divided by \(z^d\) and, if \(d\ne2\),
+also by \(q_*\). Set \(M=(A+9B)/10\).
+\[
+\begin{array}{c|ccccc}
+d\ \backslash\ U & A & B & C & D & E\\ \hline
+1&A&A&M&M&B\\
+2&B&B&B&B&B\\
+3&C&D&B&C&B\\
+4&E&C&B&B&B\\
+5&E&C&B&B&A\\
+6&C&B&A&B&A
+\end{array}
+\]
+The ordered cone is generated by \(w_h=(1^h,0^{5-h})\) for
+\(1\le h\le5\), where the superscripts indicate repetitions.
+Thus \(R-U_d\) is nonnegative on the cone once
+\(R w_h-U_d w_h\ge0\) for each \(h\). The table then proves
+\eqref{eq:finite-gauge}, since \(Rx\le H(x)\) for every table entry,
+including the convex combination \(M\).
+
+For reproducibility, reduce each difference to a polynomial
+\(\sum_{j=0}^3 p_j z^j\) using \(z^4=z^2+1\) and \(z^{-1}=z^3-z\).
+Use the rational endpoints
+\[
+     l=\frac{12720196495140}{10^{13}},\qquad
+     u=\frac{12720196495142}{10^{13}}.
+\]
+The polynomial \(z^4-z^2-1\) is increasing for \(z\ge1\), with opposite
+signs at \(l\) and \(u\). For each reduced difference use the lower bound
+\(\sum_{p_j\ge0}p_j l^j+\sum_{p_j<0}p_j u^j\).
+Among the 150 differences, 17 are identically zero and all remaining
+lower bounds exceed \(1/8000\). The same interval checks that the first
+coefficient of \(A\) is at least the other first coefficients and that
+\(7\tau/6<z\). The inequality \(q_*\tau^4<1\) is rational.
+The companion \texttt{verify.py} reproduces these finite checks with exact
+rational arithmetic.
+\end{proof}
+
+In particular, applying the lemma to a graph attaining at least \(K\) paths
+gives \(b(K)\ge 2\log_\phi K\). For the opposite bound, start with \(s\) and
+a second count-one vertex and use the previous two vertices at each step.
+This realizes \(F_r\) in \(2r-3\) edges for every \(r\ge2\). The recurrence
+gives \(F_r\ge\phi^{r-2}\) for \(r\ge2\), starting from \(r=2,3\).
+Taking \(r=\lceil\log_\phi K\rceil+2\) yields
+\[
+       2\log_\phi K\le b(K)\le 2\log_\phi K+3.
+       \tag{5}\label{eq:base}
+\]
+Equations \eqref{eq:upper} and \eqref{eq:base} prove the upper bound of
+Theorem~\ref{thm:growth}.
+
+\section{Controlling nonmaximal binary steps}\label{sec:binary}
+
+For the original ordered list \(a_0,\ldots,a_n\), put
+\[
+  D_*=\tfrac m2\log\phi-\log K,\qquad
+  a_{-1}=0,\qquad P_i=a_i+\phi^{-1}a_{i-1}.
+\]
+By Lemma~\ref{lem:arity}, \(0\le B_*\le D_*/\log\tau\).
+Call step \(i\) regular if \(d_i=2\) and \(a_i=a_{i-1}+a_{i-2}\).
+This condition uses counts, so it permits different choices of vertices
+with the same resulting sum.
+
+For a binary step set \(\Delta_i=a_{i-1}+a_{i-2}-a_i\) and
+\(\epsilon_i=\Delta_i/(\phi P_{i-1})\). Then \(\Delta_i\ge0\),
+\(0\le\epsilon_i<1\), and \(P_i=\phi P_{i-1}(1-\epsilon_i)\).
+For a nonbinary step,
+\[
+        P_i\le\phi^{d_i/2}2^{|d_i-2|}P_{i-1}.
+\]
+For \(d_i=1\), the ordered list forces \(a_i=a_{i-1}\), so
+\(P_i/P_{i-1}\le 1+\phi^{-1}=\phi\le2\sqrt\phi\).
+For \(d_i\ge3\), use
+\(P_i\le(d_i+\phi^{-1})a_{i-1}\) and
+\(d_i+\phi^{-1}\le2^{d_i-1}\le\phi^{d_i/2}2^{d_i-2}\).
+Multiplying, with \(P_0=1\) and \(P_n\ge K\), gives
+\[
+  \sum_{i:\,d_i=2}\epsilon_i
+   \le \sum_{i:\,d_i=2}-\log(1-\epsilon_i)
+   \le D_*+B_*\log 2.
+  \tag{6}\label{eq:sum}
+\]
+
+Consider a nonregular binary step \(i\ge4\) preceded by three binary
+steps. Any binary sum strictly below the maximum is at most
+\(a_{i-1}+a_{i-3}\), so \(\Delta_i\ge a_{i-2}-a_{i-3}\). Since
+\(\Delta_{i-2}=a_{i-3}+a_{i-4}-a_{i-2}\), one has
+\(\Delta_i+\Delta_{i-2}\ge a_{i-4}\). Three binary steps increase the
+largest count by at most a factor of \(8\). Each of the two denominators
+in \(\epsilon_i+\epsilon_{i-2}\) is at most \(\phi^2a_{i-1}\). Thus
+\[
+         \epsilon_i+\epsilon_{i-2}\ge (8\phi^2)^{-1}.
+\]
+Each \(\epsilon_j\) occurs in at most two such pairs. Other nonregular
+binary steps are among the first three positions or among the next three
+positions after a nonbinary step. There are at most \(3+3B_*\) of these
+and at most \(B_*\) nonbinary steps. The total number \(q_0\) of nonregular
+steps therefore satisfies
+\[
+    q_0\le 16\phi^2(D_*+B_*\log 2)+4B_*+3 .
+    \tag{7}\label{eq:exception}
+\]
+Their total number of inputs is at most \(2q_0+B_*\).
+
+\section{Encoding and the density-one conclusion}\label{sec:count}
+
+\begin{theorem}\label{thm:count}
+For integers \(L\ge1\) and \(C_0\ge0\),
+\[
+ \#\{1\le K<2^L:\delta(K)\le C_0\}
+ \le (3L+C_0+5)^{10^6(C_0+1)}.
+ \tag{8}\label{eq:count}
+\]
+\end{theorem}
+
+\begin{proof}
+Choose an optimal graph. Trimming preserves optimality, so \(m=e(K)\).
+By \eqref{eq:base}, \(D_*\le C_0+3\) if \(\delta(K)\le C_0\).
+Since \(\log\tau\ge1/1001\), \(\phi^2<3\), and \(\log 2<1\),
+the preceding inequalities imply
+\[
+   B_*\le3003(C_0+1),\qquad q_0\le156303(C_0+1).
+\]
+Encode the number \(n\) of steps, the number \(q_0\) of nonregular
+steps, and for each such step its position, indegree and predecessor
+indices. All other values are obtained by summing the last two counts.
+Hence decoding determines the entire sequence of values and in particular
+the target. These fields require at most \(2+4q_0+B_*<10^6(C_0+1)\)
+integers. For \(K<2^L\), \eqref{eq:base} and \(2\log_\phi2<3\) give
+\(n\le m\le3L+C_0+3\). Each field is nonnegative and at most \(m\).
+Pad the encoding with zeros to length \(10^6(C_0+1)\).
+The recorded step count, exception count and arities determine the
+unpadded length for decoding. Counting the padded encodings proves
+\eqref{eq:count}.
+\end{proof}
+
+Take \(C_0=\lfloor\gamma L/\log L\rfloor\), for a fixed
+\(0<\gamma<\log(2)/(4\cdot10^6)\) and large \(L\).
+The logarithm of the bound \eqref{eq:count} is at most
+\((10^6\gamma+o(1))L\), so the count is at most \(2^{\alpha L}\)
+for some \(\alpha<1\). On \(2^{L-1}\le K<2^L\),
+\(\log K/\log\log K\) is comparable to \(L/\log L\). There is
+therefore a fixed \(c>0\) such that integers on this interval with
+\(\delta(K)<c\log K/\log\log K\) are among the targets counted by
+\eqref{eq:count}. Summing the bounds up to the interval containing \(X\)
+gives \(O(X^\alpha)=o(X)\) exceptions. The lower bound holds on a set of
+natural density one. For all sufficiently large \(X\), there is a target
+from this set between \(X/2\) and \(X\). This gives the claimed lower
+bound on the maximum up to \(X\). Equations \eqref{eq:upper} and
+\eqref{eq:base} give its upper bound. This completes Theorem~\ref{thm:growth}.
+
+\section{The first targets with a given excess}
+
+\begin{corollary}\label{cor:first}
+Let \(K_d=\min\{K\ge1:\delta(K)\ge d\}\) for integers \(d\ge1\).
+Then \(\log K_d=\Theta(d\log d)\) as \(d\to\infty\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:growth} shows that the minimum exists. Set
+\(X=\exp(A d\log d)\) for a positive constant \(A\). Then
+\(\log X/\log\log X\sim A d\). For sufficiently small \(A\) the
+maximum up to \(X\) is below \(d\) for all large \(d\), and for
+sufficiently large \(A\) it is at least \(d\). The two bounds on \(K_d\)
+give the corollary.
+\end{proof}
+
+Every target \(K\) with \(\delta(K)>0\) lies strictly between
+\(N(b(K)-1)\) and \(N(b(K))\), since a capacity endpoint \(N(b(K))\)
+is attained with at most \(b(K)\) edges. Thus the corollary applies to
+the same first targets as the conjecture in \cite[Section~3]{ZS}.
+Its proposed recurrence \(K_d=34K_{d-1}+21\) with \(K_1=33\)
+would give \(\log K_d=\Theta(d)\), incompatible with
+Corollary~\ref{cor:first}.
+
+There is also a direct counterexample to the predicted second term.
+The recurrence gives \(K_2=1143\), for which \(b(1143)=30\) since
+\(N(29)=987<1143<1220=N(30)\). On vertices \(0,\ldots,16\)
+give vertex \(1\) predecessor \(0\). Give each vertex \(i\ge2\) the two
+predecessors \(i-1,i-2\), except at \(i=3,7,14,16\), where the second
+predecessor is \(i-3\). The counts are
+\[
+  1,1,2,3,5,8,13,18,31,49,80,129,209,338,467,805,1143 .
+\]
+This graph uses \(1+2\cdot15=31\) edges, so \(\delta(1143)\le1\)
+and \(1143\) cannot be \(K_2\).
+
+\section*{Verification and AI assistance}
+
+The companion verification script checks the rational inequalities in
+Lemma~\ref{lem:arity} and the displayed 31-edge example. It uses only
+the Python standard library. OpenAI Codex contributed to the mathematical
+exploration, proof development, drafting, implementation, and computational
+checks in this research project. This version is circulated for open review.
+
+\begin{thebibliography}{9}
+\bibitem{ZS}
+Karel Zikan and Edward Schmeichel.
+\newblock A path counting problem in digraphs.
+\newblock \emph{The Fibonacci Quarterly}, 23(1):3--6, 1985.
+\newblock \url{https://www.fq.math.ca/Scanned/23-1/zikan.pdf}.
+
+\bibitem{Pippenger}
+Nicholas Pippenger.
+\newblock The minimum number of edges in graphs with prescribed paths.
+\newblock \emph{Mathematical Systems Theory}, 12:325--346, 1979.
+\newblock \href{https://doi.org/10.1007/BF01776581}{doi:10.1007/BF01776581}.
+\end{thebibliography}
+\end{document}
