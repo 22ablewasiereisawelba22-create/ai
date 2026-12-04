@@ -15,3 +15,7 @@ The script verifies 150 ordered-cone inequalities with exact rational arithmetic
     tectonic dag-path-edge-defect.tex
 
 OpenAI Codex assisted with mathematical exploration, proof development, drafting, implementation, and verification. The research note is circulated for open review.
+
+## Machine-checked proofs
+
+[Lean 4 sources and reproduction instructions](formalization/) for the general Fibonacci construction, the 1985 conjecture counterexample, and local lower-bound lemmas.
